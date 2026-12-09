@@ -1,1 +1,22 @@
-data/articles.json
+{
+  "items": [
+    {
+      "id": "qonun-ustuvorligi-investitsiya",
+      "title": "Qonun ustuvorligi — tadbirkorlik va investitsiyaviy faollikning bosh kafolati",
+      "category": "Huquq va Iqtisodiyot",
+      "date": "2026-10-15",
+      "readTime": "4 daqiqa",
+      "summary": "Investor qarorini soliq imtiyozlaridan ko‘ra ko‘proq mulk huquqi daxlsizligi va qonunlarning bashorat qilinishi belgilaydi.",
+      "body": "Har qanday iqtisodiy islohotning uzoq muddatli samaradorligi institutsional ishonchga tayanadi. Investor kapital kiritishdan avval nafaqat bozor hajmini, balki shartnomalarning sud orqali tezkor va adolatli himoyalanishini baholaydi.\n\nTub mohiyat (First Principles) nuqtayi nazaridan qaraganda, qonun ustuvorligi mavjud bo‘lgan muhitda tranzaksion xarajatlar pasayadi. Tadbirkor noaniqliklardan himoyalanish o‘rniga o‘z resurslarini innovatsiya va ishlab chiqarishni kengaytirishga yo‘naltiradi.\n\nShuning uchun mulk huquqi kafolatlari, normativ hujjatlarning barqarorligi va ochiq elektron nazorat mexanizmlari mamlakatning investitsiyaviy jozibadorligini oshiruvchi eng yuqori ROI beradigan omildir."
+    },
+    {
+      "id": "raqamli-huquq-va-avtomatlashtirish",
+      "title": "Ilmiy va ma’muriy jarayonlarda 0$ byudjet bilan avtomatlashtirish tamoyillari",
+      "category": "Avtomatlashtirish va AI",
+      "date": "2026-11-20",
+      "readTime": "3 daqiqa",
+      "summary": "Murakkab dasturlar sotib olmasdan Google Workspace, Markdown va ochiq manbali vositalar orqali ish unumdorligini oshirish tajribasi.",
+      "body": "Tashkilotlarda ma’lumotlar bilan ishlashning katta qismi takrorlanuvchi qo‘l mehnatidan iborat. Bir xil jadvalni qayta-qayta tekshirish nafaqat vaqtni oladi, balki inson omili tufayli xatolarni ko‘paytiradi.\n\nSamarali raqamlashtirish qimmat serverlardan emas, balki ma’lumotlar tuzilmasini to‘g‘ri loyihalashdan boshlanadi. Yagona manba (Single Source of Truth) tamoyili asosida tuzilgan elektron reyestr va avtomatik tekshiruv qoidalari ish hajmini bir necha barobar qisqartiradi.\n\nZamonaviy sun’iy intellekt vositalari va ochiq GitHub ekotizimi esa dasturlash tajribasi kam bo‘lgan mutaxassislarga ham o‘z sohasi uchun xavfsiz, tezkor vositalar yaratish imkonini bermoqda."
+    }
+  ]
+}
