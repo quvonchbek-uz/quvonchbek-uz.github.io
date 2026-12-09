@@ -267,4 +267,664 @@
       <a href="#focus" data-i18n="navFocus" class="block py-1 text-paper-muted dark:text-graphite-muted hover:text-paper-ink dark:hover:text-graphite-ink mobile-nav-link">Yo‘nalishlar</a>
       <a href="#projects" data-i18n="navProjects" class="block py-1 text-paper-muted dark:text-graphite-muted hover:text-paper-ink dark:hover:text-graphite-ink mobile-nav-link">Loyihalar</a>
       <a href="#contact" data-i18n="navContact" class="block py-1 text-paper-muted dark:text-graphite-muted hover:text-paper-ink dark:hover:text-graphite-ink mobile-nav-link">Aloqa</a>
-      <button id="mobileSearchBtn" class="w-full text-left pt-2 border-t border-paper-line dark:border-graphite-line text-xs font-mono text-paper-accent dark:text-graphite-accent" data-i18n="mobileSearch">Qidiruvni ochish (Ctrl + K)</
+      <button id="mobileSearchBtn" class="w-full text-left pt-2 border-t border-paper-line dark:border-graphite-line text-xs font-mono text-paper-accent dark:text-graphite-accent" data-i18n="mobileSearch">Qidiruvni ochish (Ctrl + K)</button>
+    </div>
+  </header>
+
+  <main class="max-w-[780px] mx-auto px-5 sm:px-6">
+    <!-- 1. MONOGRAFIYA KIRISH QISMI -->
+    <section class="pt-16 pb-16 sm:pt-24 sm:pb-20 border-b border-paper-line dark:border-graphite-line">
+      <p data-i18n="heroMeta" class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-faint dark:text-graphite-faint mb-6">
+        Toshkent &middot; Huquq, Iqtisodiyot va Tizimlar
+      </p>
+
+      <h1 data-i18n="heroTitle" class="font-serif text-[32px] sm:text-[44px] font-medium tracking-[-0.02em] leading-[1.18] mb-6 max-w-[660px]">
+        Huquqiy-iqtisodiy tahlil va ilmiy jarayonlarni tizimlashtirish.
+      </h1>
+
+      <p data-i18n="heroDesc" class="text-[16px] sm:text-[17px] text-paper-muted dark:text-graphite-muted leading-[1.72] max-w-[600px] mb-9">
+        Ilmiy-pedagogik jarayonlarni boshqarish, qonun ustuvorligi va investitsiyaviy muhit bo‘yicha tahliliy maqolalar hamda ortiqcha xarajatsiz raqamli avtomatlashtirish yechimlari ustida ishlayman.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-6 text-[14px]">
+        <a href="#articles" class="inline-flex items-center gap-1.5 font-medium text-paper-ink dark:text-graphite-ink border-b border-paper-ink dark:border-graphite-ink pb-0.5 hover:text-paper-accent hover:border-paper-accent dark:hover:text-graphite-accent dark:hover:border-graphite-accent transition-colors">
+          <span data-i18n="btnRead">Yozma ishlarga o‘tish</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0-5-5m5 5 5-5"/></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-1.5 text-paper-muted dark:text-graphite-muted hover:text-paper-ink dark:hover:text-graphite-ink transition-colors">
+          <span data-i18n="btnContact">Aloqa</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. YOZMA ISHLAR (TAHRIRIYAT INDEKSI) -->
+    <section id="articles" class="py-16 sm:py-20 border-b border-paper-line dark:border-graphite-line">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-8 fade-in">
+        <div>
+          <p data-i18n="articlesEyebrow" class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-faint dark:text-graphite-faint mb-2">Arxiv</p>
+          <h2 data-i18n="articlesHeading" class="font-serif text-2xl sm:text-[28px] font-medium tracking-[-0.015em]">Yozma ishlar</h2>
+        </div>
+
+        <!-- Ingichka chiziqli qidiruv -->
+        <div class="relative w-full sm:w-56">
+          <svg class="w-3.5 h-3.5 absolute left-0 top-1/2 -translate-y-1/2 text-paper-faint dark:text-graphite-faint" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Mavzu bo‘yicha izlash..."
+            class="w-full pl-6 pr-2 py-1.5 text-[13px] bg-transparent border-b border-paper-line dark:border-graphite-line focus:border-paper-ink dark:focus:border-graphite-ink focus:outline-none placeholder:text-paper-faint dark:placeholder:text-graphite-faint transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Chiziqli kategoriya filtri -->
+      <div id="categoryBar" class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-6 text-[13px] fade-in"></div>
+
+      <!-- Maqolalar satrlari -->
+      <div id="articlesList" class="border-t border-paper-line dark:border-graphite-line"></div>
+    </section>
+
+    <!-- 3. FAOLIYAT YO'NALISHLARI (TAHRIRIYAT RO'YXATI — KARTOCHKASIZ) -->
+    <section id="focus" class="py-16 sm:py-20 border-b border-paper-line dark:border-graphite-line">
+      <div class="mb-10 fade-in">
+        <p data-i18n="focusEyebrow" class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-faint dark:text-graphite-faint mb-2">Metodologiya</p>
+        <h2 data-i18n="focusHeading" class="font-serif text-2xl sm:text-[28px] font-medium tracking-[-0.015em]">Faoliyat yo‘nalishlari</h2>
+      </div>
+
+      <div class="divide-y divide-paper-line dark:divide-graphite-line border-t border-paper-line dark:border-graphite-line">
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 fade-in">
+          <h3 data-i18n="f1Title" class="sm:col-span-4 font-medium text-[15px]">Ilmiy-tashkiliy boshqaruv</h3>
+          <p data-i18n="f1Desc" class="sm:col-span-8 text-[15px] text-paper-muted dark:text-graphite-muted leading-[1.7]">
+            Oliy ta’limdan keyingi ta’lim bosqichlari, ilmiy anjumanlar va ko‘p bo‘linmali hujjat aylanishini yagona standart, aniq ijro intizomi va shaffof monitoring asosida tashkil etish.
+          </p>
+        </div>
+
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 fade-in">
+          <h3 data-i18n="f2Title" class="sm:col-span-4 font-medium text-[15px]">Huquqiy-iqtisodiy tahlil</h3>
+          <p data-i18n="f2Desc" class="sm:col-span-8 text-[15px] text-paper-muted dark:text-graphite-muted leading-[1.7]">
+            Qonun ustuvorligi, mulk huquqi kafolatlari, investitsiyaviy muhit va raqamli huquq kesishmasidagi muammolarni tub mohiyat (First Principles) nuqtayi nazaridan o‘rganish.
+          </p>
+        </div>
+
+        <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 fade-in">
+          <h3 data-i18n="f3Title" class="sm:col-span-4 font-medium text-[15px]">Raqamli avtomatlashtirish</h3>
+          <p data-i18n="f3Desc" class="sm:col-span-8 text-[15px] text-paper-muted dark:text-graphite-muted leading-[1.7]">
+            Google Workspace, Python, Telegram botlar va sun’iy intellekt vositalari yordamida qo‘l mehnatini qisqartiruvchi, texnik xizmat talab qilmaydigan yengil ishchi tizimlar qurish.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. AMALIY LOYIHALAR -->
+    <section id="projects" class="py-16 sm:py-20 border-b border-paper-line dark:border-graphite-line">
+      <div class="mb-10 fade-in">
+        <p data-i18n="projectsEyebrow" class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-faint dark:text-graphite-faint mb-2">Amaliyot</p>
+        <h2 data-i18n="projectsHeading" class="font-serif text-2xl sm:text-[28px] font-medium tracking-[-0.015em]">Tanlangan ishlar</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10">
+        <article class="pt-5 border-t border-paper-line dark:border-graphite-line fade-in">
+          <p class="font-mono text-[11px] text-paper-faint dark:text-graphite-faint mb-2.5">Google Workspace &middot; Data Systems</p>
+          <h3 data-i18n="p1Title" class="font-serif text-[19px] font-medium leading-snug mb-2.5">Avtomatlashtirilgan hujjatlar reyestri</h3>
+          <p data-i18n="p1Desc" class="text-[14px] text-paper-muted dark:text-graphite-muted leading-[1.7]">
+            Ko‘p bo‘linmali tashkiliy hujjat aylanishi, avtomatik ma’lumot tekshiruvi va jonli monitoring ko‘rsatkichlarini birlashtiruvchi yagona elektron jurnal tizimi.
+          </p>
+        </article>
+
+        <article class="pt-5 border-t border-paper-line dark:border-graphite-line fade-in">
+          <p class="font-mono text-[11px] text-paper-faint dark:text-graphite-faint mb-2.5">Python &middot; Aiogram &middot; LLM API</p>
+          <h3 data-i18n="p2Title" class="font-serif text-[19px] font-medium leading-snug mb-2.5">Shaxsiy AI Telegram-yordamchi</h3>
+          <p data-i18n="p2Desc" class="text-[14px] text-paper-muted dark:text-graphite-muted leading-[1.7]">
+            Hujjat matnlarini tezkor tahlil qilish, tuzilmaga solish va kundalik vazifalarni muvofiqlashtirish uchun ishlab chiqilayotgan shaxsiy avtomatlashtirish boti.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. ALOQA -->
+    <section id="contact" class="py-16 sm:py-20">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-10 fade-in">
+        <div class="sm:col-span-5">
+          <p data-i18n="contactEyebrow" class="font-mono text-[11px] uppercase tracking-[0.12em] text-paper-faint dark:text-graphite-faint mb-2">Murojaat</p>
+          <h2 data-i18n="contactHeading" class="font-serif text-2xl sm:text-[28px] font-medium tracking-[-0.015em] mb-4">Aloqa</h2>
+          <p data-i18n="contactDesc" class="text-[14px] text-paper-muted dark:text-graphite-muted leading-[1.7] mb-5">
+            Ilmiy hamkorlik, tahliliy maqolalar yoki raqamli tizimlar bo‘yicha fikr almashish uchun xabar qoldirishingiz mumkin.
+          </p>
+          <div class="flex items-center gap-2 text-[12px] text-paper-faint dark:text-graphite-faint">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="14" height="10" x="5" y="11" rx="2"/><path stroke-linecap="round" d="M8 11V7a4 4 0 1 1 8 0v4"/></svg>
+            <span data-i18n="opsecNote">Shaxsiy pochta yashirin va spamdan himoyalangan</span>
+          </div>
+        </div>
+
+        <form id="contactForm" class="sm:col-span-7 space-y-4">
+          <input type="hidden" name="access_key" value="9e0dd7da-55ab-44ab-9339-284e3d593356" />
+          <input type="hidden" name="subject" value="Yangi xabar — quvonchbek-uz.github.io" />
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label data-i18n="labelName" class="block font-mono text-[11px] uppercase tracking-[0.06em] mb-1.5 text-paper-muted dark:text-graphite-muted">Ismingiz</label>
+              <input type="text" name="name" required class="w-full px-3.5 py-2.5 text-[14px] rounded-md bg-paper-subtle/60 dark:bg-graphite-subtle border border-paper-line dark:border-graphite-line focus:border-paper-accent dark:focus:border-graphite-accent focus:outline-none transition-colors" />
+            </div>
+            <div>
+              <label data-i18n="labelEmail" class="block font-mono text-[11px] uppercase tracking-[0.06em] mb-1.5 text-paper-muted dark:text-graphite-muted">Email yoki Telegram</label>
+              <input type="text" name="contact_info" required class="w-full px-3.5 py-2.5 text-[14px] rounded-md bg-paper-subtle/60 dark:bg-graphite-subtle border border-paper-line dark:border-graphite-line focus:border-paper-accent dark:focus:border-graphite-accent focus:outline-none transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label data-i18n="labelMsg" class="block font-mono text-[11px] uppercase tracking-[0.06em] mb-1.5 text-paper-muted dark:text-graphite-muted">Xabar matni</label>
+            <textarea name="message" rows="4" required class="w-full px-3.5 py-2.5 text-[14px] rounded-md bg-paper-subtle/60 dark:bg-graphite-subtle border border-paper-line dark:border-graphite-line focus:border-paper-accent dark:focus:border-graphite-accent focus:outline-none transition-colors resize-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button id="submitBtn" type="submit" class="px-5 py-2.5 rounded-md bg-paper-ink text-paper-bg dark:bg-graphite-ink dark:text-graphite-bg text-[13px] font-medium hover:opacity-85 transition-opacity disabled:opacity-50">
+              <span data-i18n="btnSend">Xabar yuborish</span>
+            </button>
+            <p id="formStatus" class="text-[13px] hidden"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vazmin Kolofon (Footer) -->
+  <footer class="border-t border-paper-line dark:border-graphite-line">
+    <div class="max-w-[780px] mx-auto px-5 sm:px-6 py-8 flex items-center justify-between text-[12px] text-paper-faint dark:text-graphite-faint">
+      <p>&copy; <span id="year"></span> Quvonchbek O‘razov</p>
+      <a href="#" class="font-mono hover:text-paper-ink dark:hover:text-graphite-ink transition-colors" data-i18n="backTop">Yuqoriga &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- TEZKOR QIDIRUV OYNASI (Ctrl + K) -->
+  <div id="spotlightModal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-sm flex items-start justify-center pt-[14vh] px-4">
+    <div class="w-full max-w-lg rounded-lg bg-paper-bg dark:bg-graphite-subtle border border-paper-line dark:border-graphite-line shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3 border-b border-paper-line dark:border-graphite-line">
+        <svg class="w-4 h-4 text-paper-faint dark:text-graphite-faint shrink-0" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="spotlightInput" type="text" placeholder="Maqola yoki buyruq izlang..." class="w-full bg-transparent text-[14px] focus:outline-none placeholder:text-paper-faint dark:placeholder:text-graphite-faint" />
+        <kbd class="font-mono text-[10px] px-1.5 py-0.5 rounded border border-paper-line dark:border-graphite-line text-paper-faint dark:text-graphite-faint">ESC</kbd>
+      </div>
+      <div id="spotlightResults" class="max-h-72 overflow-y-auto p-1.5 space-y-0.5"></div>
+    </div>
+  </div>
+
+  <!-- MONOGRAFIYA O'QISH OYNASI (READER SHEET) -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6">
+    <div class="bg-paper-bg dark:bg-graphite-bg border border-paper-line dark:border-graphite-line rounded-lg max-w-[740px] w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="h-[2px] bg-paper-line dark:bg-graphite-line w-full">
+        <div id="readProgress" class="h-full bg-paper-accent dark:bg-graphite-accent w-0 transition-all duration-100"></div>
+      </div>
+
+      <div class="px-5 sm:px-8 py-3.5 border-b border-paper-line dark:border-graphite-line flex items-center justify-between gap-3">
+        <span id="modalMeta" class="font-mono text-[11px] text-paper-faint dark:text-graphite-faint truncate"></span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="fontDecBtn" class="px-2 py-1 font-mono text-[11px] rounded border border-paper-line dark:border-graphite-line hover:bg-paper-subtle dark:hover:bg-graphite-subtle transition-colors" title="Shriftni kichraytirish">A-</button>
+          <button id="fontIncBtn" class="px-2 py-1 font-mono text-[11px] rounded border border-paper-line dark:border-graphite-line hover:bg-paper-subtle dark:hover:bg-graphite-subtle transition-colors" title="Shriftni kattalashtirish">A+</button>
+          <button id="copyLinkBtn" class="px-2.5 py-1 text-[12px] rounded border border-paper-line dark:border-graphite-line text-paper-muted dark:text-graphite-muted hover:text-paper-ink dark:hover:text-graphite-ink hover:bg-paper-subtle dark:hover:bg-graphite-subtle transition-colors">Ulashish</button>
+          <button id="closeModal" class="w-7 h-7 rounded flex items-center justify-center text-paper-muted dark:text-graphite-muted hover:text-paper-ink dark:hover:text-graphite-ink hover:bg-paper-subtle dark:hover:bg-graphite-subtle transition-colors" aria-label="Yopish">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="modalScrollArea" class="px-6 py-8 sm:px-12 sm:py-10 overflow-y-auto space-y-6">
+        <img id="modalCover" class="hidden w-full max-h-80 object-cover rounded-md border border-paper-line dark:border-graphite-line" alt="" />
+        <h2 id="modalTitle" class="font-serif text-2xl sm:text-[32px] font-medium tracking-[-0.02em] leading-[1.24]"></h2>
+        <div id="modalBody" class="monograph-prose text-[#2C2B28] dark:text-[#D5D3CB]" style="font-size: 16px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_ARTICLES = [
+      {
+        id: "qonun-ustuvorligi-investitsiya",
+        title: "Qonun ustuvorligi — tadbirkorlik va investitsiyaviy faollikning bosh kafolati",
+        category: "Huquq va Iqtisodiyot",
+        date: "2026-10-15",
+        readTime: "4 daqiqa",
+        summary: "Investor qarorini soliq imtiyozlaridan ko‘ra ko‘proq mulk huquqi daxlsizligi va qonunlarning bashorat qilinishi belgilaydi.",
+        body: "Har qanday iqtisodiy islohotning uzoq muddatli samaradorligi **institutsional ishonchga** tayanadi. Investor kapital kiritishdan avval nafaqat bozor hajmini, balki shartnomalarning sud orqali tezkor va adolatli himoyalanishini baholaydi.\n\n> Qonun ustuvorligi mavjud muhitda tranzaksion xarajatlar pasayadi — tadbirkor noaniqlikdan himoyalanish o‘rniga innovatsiyaga sarmoya kiritadi.\n\n## Asosiy omillar\n\n- **Mulk huquqi daxlsizligi** — kapital xavfsizligining birinchi sharti.\n- **Normativ barqarorlik** — qoidalar o‘yin o‘rtasida o‘zgarmasligi.\n- **Raqamli ochiqlik** — inson omili va byurokratik to‘siqlarni qisqartirish."
+      },
+      {
+        id: "raqamli-huquq-va-avtomatlashtirish",
+        title: "Ilmiy va ma’muriy jarayonlarda 0$ byudjet bilan avtomatlashtirish tamoyillari",
+        category: "Avtomatlashtirish va AI",
+        date: "2026-11-20",
+        readTime: "3 daqiqa",
+        summary: "Murakkab dasturlar sotib olmasdan Google Workspace, Markdown va ochiq manbali vositalar orqali ish unumdorligini oshirish tajribasi.",
+        body: "Samarali raqamlashtirish qimmat serverlardan emas, balki ma’lumotlar tuzilmasini **Single Source of Truth** tamoyilida loyihalashdan boshlanadi.\n\n| Vosita | Vazifasi | Xarajat |\n|---|---|---|\n| Google Sheets | Reyestr va monitoring | 0$ |\n| GitHub Pages | Statik veb-xosting | 0$ |\n| Pages CMS | Vizual kontent boshqaruvi | 0$ |"
+      }
+    ];
+
+    const TRANSLATIONS = {
+      uz: {
+        navArticles: "Yozma ishlar", navFocus: "Yo‘nalishlar", navProjects: "Loyihalar", navContact: "Aloqa",
+        mobileSearch: "Qidiruvni ochish (Ctrl + K)",
+        heroMeta: "Toshkent · Huquq, Iqtisodiyot va Tizimlar",
+        heroTitle: "Huquqiy-iqtisodiy tahlil va ilmiy jarayonlarni tizimlashtirish.",
+        heroDesc: "Ilmiy-pedagogik jarayonlarni boshqarish, qonun ustuvorligi va investitsiyaviy muhit bo‘yicha tahliliy maqolalar hamda ortiqcha xarajatsiz raqamli avtomatlashtirish yechimlari ustida ishlayman.",
+        btnRead: "Yozma ishlarga o‘tish", btnContact: "Aloqa",
+        articlesEyebrow: "Arxiv", articlesHeading: "Yozma ishlar",
+        focusEyebrow: "Metodologiya", focusHeading: "Faoliyat yo‘nalishlari",
+        f1Title: "Ilmiy-tashkiliy boshqaruv",
+        f1Desc: "Oliy ta’limdan keyingi ta’lim bosqichlari, ilmiy anjumanlar va ko‘p bo‘linmali hujjat aylanishini yagona standart, aniq ijro intizomi va shaffof monitoring asosida tashkil etish.",
+        f2Title: "Huquqiy-iqtisodiy tahlil",
+        f2Desc: "Qonun ustuvorligi, mulk huquqi kafolatlari, investitsiyaviy muhit va raqamli huquq kesishmasidagi muammolarni tub mohiyat (First Principles) nuqtayi nazaridan o‘rganish.",
+        f3Title: "Raqamli avtomatlashtirish",
+        f3Desc: "Google Workspace, Python, Telegram botlar va sun’iy intellekt vositalari yordamida qo‘l mehnatini qisqartiruvchi, texnik xizmat talab qilmaydigan yengil ishchi tizimlar qurish.",
+        projectsEyebrow: "Amaliyot", projectsHeading: "Tanlangan ishlar",
+        p1Title: "Avtomatlashtirilgan hujjatlar reyestri",
+        p1Desc: "Ko‘p bo‘linmali tashkiliy hujjat aylanishi, avtomatik ma’lumot tekshiruvi va jonli monitoring ko‘rsatkichlarini birlashtiruvchi yagona elektron jurnal tizimi.",
+        p2Title: "Shaxsiy AI Telegram-yordamchi",
+        p2Desc: "Hujjat matnlarini tezkor tahlil qilish, tuzilmaga solish va kundalik vazifalarni muvofiqlashtirish uchun ishlab chiqilayotgan shaxsiy avtomatlashtirish boti.",
+        contactEyebrow: "Murojaat", contactHeading: "Aloqa",
+        contactDesc: "Ilmiy hamkorlik, tahliliy maqolalar yoki raqamli tizimlar bo‘yicha fikr almashish uchun xabar qoldirishingiz mumkin.",
+        opsecNote: "Shaxsiy pochta yashirin va spamdan himoyalangan",
+        labelName: "Ismingiz", labelEmail: "Email yoki Telegram", labelMsg: "Xabar matni", btnSend: "Xabar yuborish",
+        backTop: "Yuqoriga ↑", allCat: "Barchasi", share: "Ulashish", copied: "Nusxalandi",
+        sending: "Yuborilmoqda...", sentOk: "Xabaringiz yuborildi. Tez orada javob beraman.",
+        sentErr: "Xatolik yuz berdi. Birozdan so‘ng qayta urinib ko‘ring."
+      },
+      en: {
+        navArticles: "Writings", navFocus: "Focus", navProjects: "Projects", navContact: "Contact",
+        mobileSearch: "Open search (Ctrl + K)",
+        heroMeta: "Tashkent · Law, Economics & Systems",
+        heroTitle: "Legal-economic analysis and structured academic operations.",
+        heroDesc: "I work at the intersection of postgraduate academic operations, legal-economic research on rule of law and investment climate, and lean digital automation.",
+        btnRead: "Read writings", btnContact: "Contact",
+        articlesEyebrow: "Archive", articlesHeading: "Writings",
+        focusEyebrow: "Approach", focusHeading: "Areas of focus",
+        f1Title: "Academic operations",
+        f1Desc: "Organizing postgraduate research workflows, academic conferences, and multi-unit documentation around clear standards and transparent tracking.",
+        f2Title: "Legal & economic analysis",
+        f2Desc: "Examining rule of law, property rights, investment climate, and digital law from first principles.",
+        f3Title: "Digital automation",
+        f3Desc: "Building low-maintenance workflows with Google Workspace, Python, Telegram bots, and AI tools to reduce repetitive manual overhead.",
+        projectsEyebrow: "Practice", projectsHeading: "Selected work",
+        p1Title: "Automated document registry",
+        p1Desc: "A unified multi-unit document log with automated validation rules and live monitoring dashboards built on Google Workspace.",
+        p2Title: "Personal AI Telegram assistant",
+        p2Desc: "A custom bot for structuring texts, reviewing notes, and coordinating daily tasks via Aiogram and LLM APIs.",
+        contactEyebrow: "Correspondence", contactHeading: "Contact",
+        contactDesc: "Write regarding research collaboration, analytical essays, or workflow automation.",
+        opsecNote: "Email hidden and protected against spam",
+        labelName: "Name", labelEmail: "Email or Telegram", labelMsg: "Message", btnSend: "Send message",
+        backTop: "Top ↑", allCat: "All", share: "Share", copied: "Copied",
+        sending: "Sending...", sentOk: "Message sent. I will reply shortly.",
+        sentErr: "Unable to send message. Please try again later."
+      }
+    };
+
+    let currentLang = localStorage.getItem('lang') || 'uz';
+    let articles = [...FALLBACK_ARTICLES];
+    let activeCategory = 'ALL';
+    let readerFontSize = 16;
+
+    function isSafeImageUrl(url) {
+      if (typeof url !== 'string') return false;
+      const t = url.trim();
+      return t.startsWith('/') || t.startsWith('./') || t.startsWith('assets/') || t.startsWith('https://') || t.startsWith('http://');
+    }
+
+    // Tungi / Kunduzgi rejim (SVG ikonkalar)
+    const htmlEl = document.documentElement;
+    const iconMoon = document.getElementById('iconMoon');
+    const iconSun = document.getElementById('iconSun');
+    function applyTheme(isDark) {
+      htmlEl.classList.toggle('dark', isDark);
+      iconMoon.classList.toggle('hidden', isDark);
+      iconSun.classList.toggle('hidden', !isDark);
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+    const savedTheme = localStorage.getItem('theme');
+    applyTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!htmlEl.classList.contains('dark')));
+
+    // Mobil menyu
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+    // Til almashtirish
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.getElementById('langToggle').textContent = lang.toUpperCase();
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (TRANSLATIONS[lang][key]) el.textContent = TRANSLATIONS[lang][key];
+      });
+      document.getElementById('searchInput').placeholder = lang === 'uz' ? 'Mavzu bo‘yicha izlash...' : 'Filter writings...';
+      document.getElementById('spotlightInput').placeholder = lang === 'uz' ? 'Maqola yoki buyruq izlang...' : 'Search writings or commands...';
+      document.getElementById('copyLinkBtn').textContent = TRANSLATIONS[lang].share;
+      renderCategories();
+      renderArticles();
+    }
+    document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'uz' ? 'en' : 'uz'));
+
+    // Sokin scroll-fade
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Maqolalarni data/articles.json dan yuklash
+    async function loadArticles() {
+      try {
+        const res = await fetch('./data/articles.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.items) && data.items.length > 0) articles = data.items;
+        }
+      } catch (e) {}
+      renderCategories();
+      renderArticles();
+      checkUrlHash();
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = '';
+      const cats = ['ALL', ...new Set(articles.map(a => a.category).filter(Boolean))];
+      cats.forEach(cat => {
+        const btn = document.createElement('button');
+        const active = activeCategory === cat;
+        btn.className = active
+          ? 'pb-1 font-medium text-paper-ink dark:text-graphite-ink border-b-[1.5px] border-paper-accent dark:border-graphite-accent transition-colors'
+          : 'pb-1 text-paper-faint dark:text-graphite-faint hover:text-paper-ink dark:hover:text-graphite-ink border-b-[1.5px] border-transparent transition-colors';
+        btn.textContent = cat === 'ALL' ? TRANSLATIONS[currentLang].allCat : cat;
+        btn.addEventListener('click', () => { activeCategory = cat; renderCategories(); renderArticles(); });
+        bar.appendChild(btn);
+      });
+    }
+
+    // Tahririyat indeksi satrlari (Kartochkasiz, qat'iy chiziqli)
+    function renderArticles() {
+      const container = document.getElementById('articlesList');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      const filtered = articles.filter(a => {
+        const matchCat = activeCategory === 'ALL' || a.category === activeCategory;
+        const matchText = !query ||
+          (a.title && a.title.toLowerCase().includes(query)) ||
+          (a.summary && a.summary.toLowerCase().includes(query));
+        return matchCat && matchText;
+      });
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-[14px] text-paper-faint dark:text-graphite-faint py-8';
+        empty.textContent = currentLang === 'uz' ? 'Mos maqola topilmadi.' : 'No matching writings found.';
+        container.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const row = document.createElement('article');
+        row.className = 'group py-6 border-b border-paper-line dark:border-graphite-line grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 cursor-pointer transition-colors';
+        row.addEventListener('click', () => openModal(item));
+
+        // Chap ustun: Sana va kategoriya (Monospace)
+        const left = document.createElement('div');
+        left.className = 'sm:col-span-3 pt-0.5 flex sm:flex-col items-baseline gap-2.5 sm:gap-1';
+
+        const dateEl = document.createElement('time');
+        dateEl.className = 'font-mono text-[12px] text-paper-faint dark:text-graphite-faint';
+        dateEl.textContent = item.date || '';
+
+        const catEl = document.createElement('span');
+        catEl.className = 'text-[11px] text-paper-muted dark:text-graphite-muted';
+        catEl.textContent = item.category || '';
+
+        left.append(dateEl, catEl);
+
+        // O'ng ustun: Sarlavha, izoh, o'qish vaqti
+        const right = document.createElement('div');
+        right.className = 'sm:col-span-9 flex items-start justify-between gap-5';
+
+        const textWrap = document.createElement('div');
+        textWrap.className = 'min-w-0';
+
+        const title = document.createElement('h3');
+        title.className = 'font-serif text-[19px] sm:text-[21px] font-medium leading-[1.32] tracking-[-0.01em] group-hover:text-paper-accent dark:group-hover:text-graphite-accent transition-colors mb-1.5';
+        title.textContent = item.title || '';
+
+        const summary = document.createElement('p');
+        summary.className = 'text-[14px] text-paper-muted dark:text-graphite-muted leading-[1.65]';
+        summary.textContent = item.summary || '';
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'mt-2.5 font-mono text-[11px] text-paper-faint dark:text-graphite-faint';
+        metaRow.textContent = item.readTime || '';
+
+        textWrap.append(title, summary, metaRow);
+        right.appendChild(textWrap);
+
+        // Agar muqova rasmi bo'lsa, o'ngda ixcham tahririyat miniatyurasi
+        if (isSafeImageUrl(item.cover)) {
+          const thumb = document.createElement('img');
+          thumb.src = item.cover.trim();
+          thumb.alt = item.title || '';
+          thumb.loading = 'lazy';
+          thumb.className = 'hidden sm:block w-24 h-16 object-cover rounded border border-paper-line dark:border-graphite-line shrink-0 mt-1';
+          right.appendChild(thumb);
+        }
+
+        row.append(left, right);
+        container.appendChild(row);
+      });
+    }
+
+    // Monografiya o'qish oynasi (Marked + DOMPurify)
+    const modal = document.getElementById('readerModal');
+    const scrollArea = document.getElementById('modalScrollArea');
+    const progressBar = document.getElementById('readProgress');
+    const modalBodyEl = document.getElementById('modalBody');
+    const modalCoverEl = document.getElementById('modalCover');
+
+    function renderMarkdownSafe(mdText) {
+      const raw = mdText || '';
+      if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+        marked.setOptions({ gfm: true, breaks: true });
+        const rawHtml = marked.parse(raw);
+        const cleanHtml = DOMPurify.sanitize(rawHtml, {
+          USE_PROFILES: { html: true },
+          FORBID_TAGS: ['style', 'iframe', 'object', 'embed', 'form'],
+          FORBID_ATTR: ['style', 'onerror', 'onload']
+        });
+        modalBodyEl.innerHTML = cleanHtml;
+
+        modalBodyEl.querySelectorAll('table').forEach(tbl => {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        });
+
+        modalBodyEl.querySelectorAll('a').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('http://') || href.startsWith('https://')) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        modalBodyEl.querySelectorAll('img').forEach(img => {
+          img.setAttribute('loading', 'lazy');
+        });
+      } else {
+        modalBodyEl.innerHTML = '';
+        raw.split(/\n\s*\n/).forEach(para => {
+          if (!para.trim()) return;
+          const p = document.createElement('p');
+          p.textContent = para.trim();
+          modalBodyEl.appendChild(p);
+        });
+      }
+    }
+
+    function openModal(item) {
+      const parts = [item.category, item.date, item.readTime].filter(Boolean);
+      document.getElementById('modalMeta').textContent = parts.join('  ·  ');
+      document.getElementById('modalTitle').textContent = item.title || '';
+
+      if (isSafeImageUrl(item.cover)) {
+        modalCoverEl.src = item.cover.trim();
+        modalCoverEl.alt = item.title || '';
+        modalCoverEl.classList.remove('hidden');
+      } else {
+        modalCoverEl.classList.add('hidden');
+        modalCoverEl.removeAttribute('src');
+      }
+
+      renderMarkdownSafe(item.body);
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      scrollArea.scrollTop = 0;
+      progressBar.style.width = '0%';
+      history.replaceState(null, '', `#post-${item.id}`);
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      history.replaceState(null, '', window.location.pathname);
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.getElementById('fontDecBtn').addEventListener('click', () => {
+      readerFontSize = Math.max(14, readerFontSize - 2);
+      modalBodyEl.style.fontSize = `${readerFontSize}px`;
+    });
+    document.getElementById('fontIncBtn').addEventListener('click', () => {
+      readerFontSize = Math.min(22, readerFontSize + 2);
+      modalBodyEl.style.fontSize = `${readerFontSize}px`;
+    });
+    scrollArea.addEventListener('scroll', () => {
+      const max = scrollArea.scrollHeight - scrollArea.clientHeight;
+      progressBar.style.width = `${max > 0 ? Math.min(100, (scrollArea.scrollTop / max) * 100) : 100}%`;
+    });
+    document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const btn = document.getElementById('copyLinkBtn');
+        btn.textContent = TRANSLATIONS[currentLang].copied;
+        setTimeout(() => { btn.textContent = TRANSLATIONS[currentLang].share; }, 1800);
+      } catch (e) {}
+    });
+
+    function checkUrlHash() {
+      if (window.location.hash.startsWith('#post-')) {
+        const found = articles.find(a => a.id === window.location.hash.replace('#post-', ''));
+        if (found) openModal(found);
+      }
+    }
+
+    // Tezkor qidiruv (Ctrl + K)
+    const spotlightModal = document.getElementById('spotlightModal');
+    const spotlightInput = document.getElementById('spotlightInput');
+    const spotlightResults = document.getElementById('spotlightResults');
+
+    function openSpotlight() {
+      mobileMenu.classList.add('hidden');
+      spotlightModal.classList.remove('hidden');
+      spotlightInput.value = '';
+      renderSpotlight('');
+      setTimeout(() => spotlightInput.focus(), 30);
+    }
+    function closeSpotlight() { spotlightModal.classList.add('hidden'); }
+
+    function renderSpotlight(q) {
+      const query = q.trim().toLowerCase();
+      spotlightResults.innerHTML = '';
+
+      const actions = [
+        ...articles.map(a => ({ label: a.title, sub: a.date || a.category, run: () => { closeSpotlight(); openModal(a); } })),
+        { label: currentLang === 'uz' ? 'Tungi / Kunduzgi rejim' : 'Toggle Dark / Light Mode', sub: 'Rejim', run: () => { applyTheme(!htmlEl.classList.contains('dark')); closeSpotlight(); } },
+        { label: currentLang === 'uz' ? 'Tilni almashtirish (UZ / EN)' : 'Switch Language (UZ / EN)', sub: 'Til', run: () => { applyLanguage(currentLang === 'uz' ? 'en' : 'uz'); closeSpotlight(); } },
+        { label: currentLang === 'uz' ? 'Aloqa bo‘limiga o‘tish' : 'Jump to Contact', sub: 'Bo‘lim', run: () => { closeSpotlight(); location.hash = '#contact'; } }
+      ];
+
+      const matches = actions.filter(x => !query || x.label.toLowerCase().includes(query) || x.sub.toLowerCase().includes(query));
+      matches.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-left px-3 py-2.5 rounded hover:bg-paper-subtle dark:hover:bg-graphite-bg transition-colors flex items-center justify-between gap-3';
+        const t = document.createElement('span');
+        t.className = 'text-[13px] truncate';
+        t.textContent = item.label;
+        const s = document.createElement('span');
+        s.className = 'font-mono text-[11px] text-paper-faint dark:text-graphite-faint shrink-0';
+        s.textContent = item.sub;
+        btn.append(t, s);
+        btn.addEventListener('click', item.run);
+        spotlightResults.appendChild(btn);
+      });
+    }
+
+    document.getElementById('spotlightBtn').addEventListener('click', openSpotlight);
+    document.getElementById('mobileSearchBtn').addEventListener('click', openSpotlight);
+    spotlightInput.addEventListener('input', (e) => renderSpotlight(e.target.value));
+    spotlightModal.addEventListener('click', (e) => { if (e.target === spotlightModal) closeSpotlight(); });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        spotlightModal.classList.contains('hidden') ? openSpotlight() : closeSpotlight();
+      }
+      if (e.key === 'Escape') { closeModal(); closeSpotlight(); }
+    });
+
+    // AJAX Web3Forms (Sahifadan chiqmasdan yuborish)
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const formStatus = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = TRANSLATIONS[currentLang].sending;
+      formStatus.className = 'text-[13px] hidden';
+
+      try {
+        const formData = new FormData(form);
+        const payload = Object.fromEntries(formData);
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          form.reset();
+          formStatus.textContent = TRANSLATIONS[currentLang].sentOk;
+          formStatus.className = 'text-[13px] text-paper-accent dark:text-graphite-accent';
+        } else {
+          throw new Error('Submit failed');
+        }
+      } catch (err) {
+        formStatus.textContent = TRANSLATIONS[currentLang].sentErr;
+        formStatus.className = 'text-[13px] text-red-700 dark:text-red-400';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = TRANSLATIONS[currentLang].btnSend;
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', renderArticles);
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    applyLanguage(currentLang);
+    loadArticles();
+  </script>
+</body>
+</html>
