@@ -1,1 +1,42 @@
-
+content:
+  - name: articles
+    label: "Maqolalar va Tahlillar"
+    type: file
+    path: data/articles.json
+    fields:
+      - name: items
+        label: "Maqolalar ro'yxati"
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: id
+            label: "Qisqa URL nomi (lotincha, bo'sh joylarsiz)"
+            type: string
+            required: true
+          - name: title
+            label: "Sarlavha"
+            type: string
+            required: true
+          - name: category
+            label: "Kategoriya"
+            type: select
+            options:
+              values:
+                - "Huquq va Iqtisodiyot"
+                - "Avtomatlashtirish va AI"
+                - "Ilmiy faoliyat"
+          - name: date
+            label: "Sana"
+            type: date
+          - name: readTime
+            label: "O'qish vaqti (masalan, 5 daqiqa)"
+            type: string
+          - name: summary
+            label: "Qisqa tavsif"
+            type: text
+          - name: body
+            label: "Maqola matni (xatboshilarni bo'sh qator bilan ajrating)"
+            type: text
