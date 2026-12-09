@@ -1,3 +1,7 @@
+media:
+  input: assets/images
+  output: /assets/images
+
 content:
   - name: articles
     label: "Maqolalar va Tahlillar"
@@ -34,9 +38,12 @@ content:
           - name: readTime
             label: "O'qish vaqti (masalan, 5 daqiqa)"
             type: string
+          - name: cover
+            label: "Muqova rasmi (ixtiyoriy)"
+            type: image
           - name: summary
             label: "Qisqa tavsif"
             type: text
           - name: body
-            label: "Maqola matni (xatboshilarni bo'sh qator bilan ajrating)"
-            type: text
+            label: "Maqola matni (Rich Text / Markdown)"
+            type: rich-text
