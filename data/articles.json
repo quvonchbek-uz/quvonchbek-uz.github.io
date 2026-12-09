@@ -19,8 +19,8 @@
       "body": "Tashkilotlarda ma’lumotlar bilan ishlashning katta qismi takrorlanuvchi qo‘l mehnatidan iborat. Bir xil jadvalni qayta-qayta tekshirish nafaqat vaqtni oladi, balki inson omili tufayli xatolarni ko‘paytiradi.\n\nSamarali raqamlashtirish qimmat serverlardan emas, balki ma’lumotlar tuzilmasini to‘g‘ri loyihalashdan boshlanadi. Yagona manba (Single Source of Truth) tamoyili asosida tuzilgan elektron reyestr va avtomatik tekshiruv qoidalari ish hajmini bir necha barobar qisqartiradi.\n\nZamonaviy sun’iy intellekt vositalari va ochiq GitHub ekotizimi esa dasturlash tajribasi kam bo‘lgan mutaxassislarga ham o‘z sohasi uchun xavfsiz, tezkor vositalar yaratish imkonini bermoqda."
     },
     {
-      "id": "Toshkent davlat yuridik universiteti: tarix, islohotlar va xalqaro istiqbollar",
-      "title": "TDYU",
+      "id": "tdyu-tarix",
+      "title": "Toshkent davlat yuridik universiteti: tarix, islohotlar va xalqaro istiqbollar",
       "category": "Ilmiy faoliyat",
       "date": "2026-12-09",
       "readTime": "15 daqiqa",
