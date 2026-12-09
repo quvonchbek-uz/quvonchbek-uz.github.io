@@ -8,13 +8,11 @@
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 
-  <!-- OpenGraph (Telegram va ijtimoiy tarmoqlarda chiroyli ko'rinishi uchun) -->
   <meta property="og:title" content="Quvonchbek O‘razov — Shaxsiy Portal" />
   <meta property="og:description" content="Huquq, iqtisodiyot va AI avtomatlashtirish bo‘yicha tahliliy maqolalar va amaliy loyihalar." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://quvonchbek-uz.github.io/" />
 
-  <!-- GitHub Lifehack: alohida rasm yuklamasdan inline Apple-uslubidagi SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d1d1f'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-weight='700' font-size='26' letter-spacing='-1'%3EQO%3C/text%3E%3C/svg%3E" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,6 +40,11 @@
       }
     };
   </script>
+
+  <!-- Markdown o'qish va XSS himoyasi (0$ CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -64,7 +67,6 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* Apple muzli shisha navigatsiyasi */
     .apple-glass {
       background: var(--glass-bg);
       backdrop-filter: saturate(180%) blur(20px);
@@ -72,7 +74,6 @@
       border-bottom: 1px solid var(--glass-border);
     }
 
-    /* Apple Hero sarlavha gradienti */
     .hero-gradient {
       background: linear-gradient(180deg, #1d1d1f 25%, #515154 100%);
       -webkit-background-clip: text;
@@ -84,7 +85,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Interaktiv Bento Card va Cursor Spotlight */
     .bento-card {
       position: relative;
       overflow: hidden;
@@ -102,7 +102,6 @@
     .bento-card:hover::before { opacity: 1; }
     .bento-card:hover { transform: translateY(-3px); }
 
-    /* Apple scroll-reveal animatsiyasi */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -112,6 +111,131 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* APPLE NEWSROOM RICH TEXT / MARKDOWN STILLARI */
+    .article-prose > * + * { margin-top: 1.05em; }
+    .article-prose p { line-height: 1.75; }
+    .article-prose h2 {
+      font-size: 1.38em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      margin-top: 1.8em;
+      margin-bottom: 0.5em;
+      color: #1d1d1f;
+    }
+    .dark .article-prose h2 { color: #ffffff; }
+    .article-prose h3 {
+      font-size: 1.15em;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      margin-top: 1.45em;
+      margin-bottom: 0.4em;
+      color: #1d1d1f;
+    }
+    .dark .article-prose h3 { color: #f5f5f7; }
+    .article-prose strong, .article-prose b {
+      font-weight: 700;
+      color: #1d1d1f;
+    }
+    .dark .article-prose strong, .dark .article-prose b { color: #ffffff; }
+    .article-prose em { font-style: italic; }
+    .article-prose a {
+      color: #0071e3;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .dark .article-prose a { color: #2997ff; }
+    .article-prose ul {
+      list-style-type: disc;
+      padding-left: 1.45em;
+    }
+    .article-prose ol {
+      list-style-type: decimal;
+      padding-left: 1.45em;
+    }
+    .article-prose li {
+      margin-top: 0.4em;
+      line-height: 1.7;
+    }
+    .article-prose blockquote {
+      border-left: 3.5px solid #0071e3;
+      background: rgba(0, 113, 227, 0.05);
+      padding: 0.9em 1.2em;
+      border-radius: 0 16px 16px 0;
+      color: #1d1d1f;
+      font-style: italic;
+    }
+    .dark .article-prose blockquote {
+      border-left-color: #2997ff;
+      background: rgba(41, 151, 255, 0.09);
+      color: #e5e5ea;
+    }
+    .article-prose hr {
+      border: 0;
+      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      margin: 1.8em 0;
+    }
+    .dark .article-prose hr { border-top-color: rgba(255, 255, 255, 0.12); }
+    .article-prose img {
+      width: 100%;
+      height: auto;
+      border-radius: 18px;
+      margin: 1.4em 0;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .dark .article-prose img { border-color: rgba(255, 255, 255, 0.12); }
+    .article-prose code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+      padding: 0.15em 0.4em;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.06);
+    }
+    .dark .article-prose code { background: rgba(255, 255, 255, 0.12); }
+    .article-prose pre {
+      background: #1d1d1f;
+      color: #f5f5f7;
+      padding: 1em 1.2em;
+      border-radius: 16px;
+      overflow-x: auto;
+      font-size: 0.85em;
+    }
+    .article-prose pre code { background: transparent; padding: 0; color: inherit; }
+
+    /* Mobilga mos jadvallar */
+    .article-prose .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      margin: 1.4em 0;
+    }
+    .dark .article-prose .table-wrap { border-color: rgba(255, 255, 255, 0.12); }
+    .article-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+      text-align: left;
+    }
+    .article-prose thead { background: #f5f5f7; }
+    .dark .article-prose thead { background: rgba(255, 255, 255, 0.06); }
+    .article-prose th {
+      font-weight: 600;
+      padding: 0.75em 1em;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      color: #1d1d1f;
+    }
+    .dark .article-prose th {
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .article-prose td {
+      padding: 0.72em 1em;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .dark .article-prose td { border-bottom-color: rgba(255, 255, 255, 0.07); }
+    .article-prose tr:last-child td { border-bottom: 0; }
+
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
       .bento-card:hover { transform: none; }
@@ -120,7 +244,7 @@
 </head>
 <body class="bg-apple-bg text-apple-ink dark:bg-black dark:text-[#f5f5f7] font-sans selection:bg-apple-blue selection:text-white transition-colors duration-300">
 
-  <!-- Apple-uslubidagi Global Navigatsiya -->
+  <!-- Global Navigatsiya -->
   <header class="sticky top-0 z-40 apple-glass">
     <div class="max-w-5xl mx-auto px-5 h-14 flex items-center justify-between">
       <a href="#" class="flex items-center gap-2.5 group">
@@ -128,7 +252,6 @@
         <span class="font-semibold tracking-tight text-sm">Quvonchbek O‘razov</span>
       </a>
 
-      <!-- Desktop menyu -->
       <nav class="hidden md:flex items-center gap-7 text-xs font-medium text-apple-muted dark:text-[#a1a1a6]">
         <a href="#bento" data-i18n="navFocus" class="hover:text-apple-ink dark:hover:text-white transition">Yo‘nalishlar</a>
         <a href="#articles" data-i18n="navArticles" class="hover:text-apple-ink dark:hover:text-white transition">Yozma ishlar</a>
@@ -136,7 +259,6 @@
         <a href="#contact" data-i18n="navContact" class="hover:text-apple-ink dark:hover:text-white transition">Aloqa</a>
       </nav>
 
-      <!-- Boshqaruv tugmalari -->
       <div class="flex items-center gap-1.5">
         <button id="spotlightBtn" class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-full text-xs text-apple-muted dark:text-[#a1a1a6] bg-black/[0.04] dark:bg-white/[0.08] hover:bg-black/[0.08] dark:hover:bg-white/[0.14] transition" title="Tezkor qidiruv (Ctrl + K)">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -152,14 +274,12 @@
           <span id="themeIcon" class="text-xs">🌙</span>
         </button>
 
-        <!-- Mobil menyu tugmasi -->
         <button id="mobileMenuBtn" class="md:hidden w-8 h-8 rounded-full flex items-center justify-center bg-black/[0.04] dark:bg-white/[0.08]" aria-label="Menyu">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 8h16M4 16h16"/></svg>
         </button>
       </div>
     </div>
 
-    <!-- Mobil menyu paneli -->
     <div id="mobileMenu" class="hidden md:hidden border-t border-black/5 dark:border-white/10 px-5 py-4 space-y-3 text-sm font-medium">
       <a href="#bento" data-i18n="navFocus" class="block py-1 mobile-nav-link">Yo‘nalishlar</a>
       <a href="#articles" data-i18n="navArticles" class="block py-1 mobile-nav-link">Yozma ishlar</a>
@@ -170,9 +290,8 @@
   </header>
 
   <main>
-    <!-- 1. APPLE KEYNOTE HERO BO'LIMI -->
+    <!-- 1. HERO BO'LIMI -->
     <section class="relative overflow-hidden pt-20 pb-24 sm:pt-28 sm:pb-32 px-5">
-      <!-- Nozik fon nuri -->
       <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full bg-apple-blue/10 dark:bg-apple-darkBlue/15 blur-3xl"></div>
 
       <div class="relative max-w-4xl mx-auto text-center">
@@ -201,7 +320,7 @@
       </div>
     </section>
 
-    <!-- 2. APPLE BENTO GRID — FAOLIYAT ARXITEKTURASI -->
+    <!-- 2. BENTO GRID -->
     <section id="bento" class="max-w-5xl mx-auto px-5 pb-24">
       <div class="mb-10 reveal">
         <p data-i18n="bentoEyebrow" class="text-xs font-semibold uppercase tracking-widest text-apple-blue dark:text-apple-darkBlue mb-2">Asosiy tamoyillar</p>
@@ -209,7 +328,6 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Katta Bento 1 -->
         <div class="bento-card reveal md:col-span-2 p-7 sm:p-9 rounded-[28px] bg-white dark:bg-apple-darkCard border border-black/[0.06] dark:border-white/[0.08] flex flex-col justify-between min-h-[250px]">
           <div>
             <span data-i18n="b1Tag" class="inline-block text-xs font-semibold text-apple-blue dark:text-apple-darkBlue mb-3">01 • Ilmiy-tashkiliy boshqaruv</span>
@@ -225,7 +343,6 @@
           </div>
         </div>
 
-        <!-- Kontrastli Bento 2 (Apple Pro Dark Card uslubi) -->
         <div class="bento-card reveal p-7 sm:p-9 rounded-[28px] bg-[#1d1d1f] dark:bg-apple-darkElevated text-white border border-white/10 flex flex-col justify-between min-h-[250px]">
           <div>
             <span data-i18n="b2Tag" class="inline-block text-xs font-semibold text-[#2997ff] mb-3">02 • Metodik yondashuv</span>
@@ -237,7 +354,6 @@
           </p>
         </div>
 
-        <!-- Bento 3 -->
         <div class="bento-card reveal p-7 sm:p-9 rounded-[28px] bg-white dark:bg-apple-darkCard border border-black/[0.06] dark:border-white/[0.08] flex flex-col justify-between">
           <div>
             <span data-i18n="b3Tag" class="inline-block text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-3">03 • Huquq va Iqtisodiyot</span>
@@ -248,7 +364,6 @@
           </div>
         </div>
 
-        <!-- Bento 4 (Keng) -->
         <div class="bento-card reveal md:col-span-2 p-7 sm:p-9 rounded-[28px] bg-white dark:bg-apple-darkCard border border-black/[0.06] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div class="max-w-md">
             <span data-i18n="b4Tag" class="inline-block text-xs font-semibold text-purple-600 dark:text-purple-400 mb-3">04 • AI & Avtomatlashtirish</span>
@@ -279,7 +394,7 @@
       </div>
     </section>
 
-    <!-- 3. APPLE NEWSROOM — YOZMA ISHLAR VA TAHLILLAR -->
+    <!-- 3. YOZMA ISHLAR -->
     <section id="articles" class="bg-white dark:bg-[#0b0b0c] border-y border-black/[0.06] dark:border-white/[0.08] py-24 px-5">
       <div class="max-w-5xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
@@ -288,7 +403,6 @@
             <h2 data-i18n="articlesHeading" class="text-3xl sm:text-4xl font-bold tracking-[-0.03em]">Yozma ishlar</h2>
           </div>
 
-          <!-- Qidiruv maydoni -->
           <div class="relative w-full md:w-72">
             <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-apple-muted" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <input
@@ -300,15 +414,12 @@
           </div>
         </div>
 
-        <!-- Apple Segmented Pill Filtrlar -->
         <div id="categoryBar" class="flex flex-wrap gap-2 mb-8 reveal"></div>
-
-        <!-- Maqolalar tarmog'i -->
         <div id="articlesList" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </div>
     </section>
 
-    <!-- 4. AMALIY LOYIHALAR -->
+    <!-- 4. LOYIHALAR -->
     <section id="projects" class="max-w-5xl mx-auto px-5 py-24">
       <div class="mb-10 reveal">
         <p data-i18n="projectsEyebrow" class="text-xs font-semibold uppercase tracking-widest text-apple-blue dark:text-apple-darkBlue mb-2">Amaliyot</p>
@@ -350,7 +461,7 @@
       </div>
     </section>
 
-    <!-- 5. XAVFSIZ AJAX ALOQA BO'LIMI -->
+    <!-- 5. ALOQA -->
     <section id="contact" class="max-w-5xl mx-auto px-5 pb-24">
       <div class="reveal rounded-[32px] bg-white dark:bg-apple-darkCard border border-black/[0.06] dark:border-white/[0.08] p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-5 gap-10 items-start">
         <div class="lg:col-span-2">
@@ -397,15 +508,14 @@
     </section>
   </main>
 
-  <!-- Minimalist Footer -->
   <footer class="border-t border-black/[0.06] dark:border-white/[0.08] py-8 px-5">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-apple-muted dark:text-[#86868b]">
       <p>© <span id="year"></span> Quvonchbek O‘razov. Barcha huquqlar himoyalangan.</p>
-      <p>GitHub Pages • Zero-Build Architecture • <kbd class="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08]">Ctrl + K</kbd></p>
+      <p>GitHub Pages • Rich Text + XSS Protection • <kbd class="px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08]">Ctrl + K</kbd></p>
     </div>
   </footer>
 
-  <!-- MACOS SPOTLIGHT COMMAND PALETTE (Ctrl + K) -->
+  <!-- SPOTLIGHT (Ctrl + K) -->
   <div id="spotlightModal" class="fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-md flex items-start justify-center pt-[14vh] px-4">
     <div class="w-full max-w-lg rounded-2xl bg-white/95 dark:bg-[#1c1c1e]/95 border border-black/10 dark:border-white/15 shadow-2xl overflow-hidden">
       <div class="flex items-center gap-3 px-4 py-3.5 border-b border-black/[0.07] dark:border-white/10">
@@ -417,9 +527,9 @@
     </div>
   </div>
 
-  <!-- APPLE READER SHEET (INTERAKTIV MAQOLA OYNASI) -->
+  <!-- APPLE READER SHEET (RICH TEXT + COVER IMAGE) -->
   <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div class="bg-white dark:bg-[#161617] border border-black/10 dark:border-white/10 rounded-[28px] max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+    <div class="bg-white dark:bg-[#161617] border border-black/10 dark:border-white/10 rounded-[28px] max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="h-1 bg-black/[0.05] dark:bg-white/[0.08] w-full">
         <div id="readProgress" class="h-full bg-apple-blue dark:bg-apple-darkBlue w-0 transition-all duration-100"></div>
       </div>
@@ -434,15 +544,15 @@
         </div>
       </div>
 
-      <div id="modalScrollArea" class="p-6 sm:p-9 overflow-y-auto space-y-5">
+      <div id="modalScrollArea" class="p-6 sm:p-10 overflow-y-auto space-y-5">
+        <img id="modalCover" class="hidden w-full max-h-72 object-cover rounded-2xl border border-black/[0.06] dark:border-white/10" alt="" />
         <h2 id="modalTitle" class="text-2xl sm:text-3xl font-bold tracking-[-0.025em] leading-snug"></h2>
-        <div id="modalBody" class="space-y-4 text-[#3a3a3c] dark:text-[#d1d1d6] leading-relaxed" style="font-size: 16px;"></div>
+        <div id="modalBody" class="article-prose text-[#3a3a3c] dark:text-[#d1d1d6]" style="font-size: 16px;"></div>
       </div>
     </div>
   </div>
 
   <script>
-    // 1. Zaxira maqolalar (data/articles.json yuklanmasa ham ishlaydi)
     const FALLBACK_ARTICLES = [
       {
         id: "qonun-ustuvorligi-investitsiya",
@@ -451,7 +561,7 @@
         date: "2026-10-15",
         readTime: "4 daqiqa",
         summary: "Investor qarorini soliq imtiyozlaridan ko‘ra ko‘proq mulk huquqi daxlsizligi va qonunlarning bashorat qilinishi belgilaydi.",
-        body: "Har qanday iqtisodiy islohotning uzoq muddatli samaradorligi institutsional ishonchga tayanadi. Investor kapital kiritishdan avval nafaqat bozor hajmini, balki shartnomalarning sud orqali tezkor va adolatli himoyalanishini baholaydi.\n\nTub mohiyat (First Principles) nuqtayi nazaridan qaraganda, qonun ustuvorligi mavjud bo‘lgan muhitda tranzaksion xarajatlar pasayadi. Tadbirkor noaniqliklardan himoyalanish o‘rniga o‘z resurslarini innovatsiya va ishlab chiqarishni kengaytirishga yo‘naltiradi.\n\nShuning uchun mulk huquqi kafolatlari, normativ hujjatlarning barqarorligi va ochiq elektron nazorat mexanizmlari mamlakatning investitsiyaviy jozibadorligini oshiruvchi eng yuqori ROI beradigan omildir."
+        body: "Har qanday iqtisodiy islohotning uzoq muddatli samaradorligi **institutsional ishonchga** tayanadi. Investor kapital kiritishdan avval nafaqat bozor hajmini, balki shartnomalarning sud orqali tezkor va adolatli himoyalanishini baholaydi.\n\n> Qonun ustuvorligi mavjud muhitda tranzaksion xarajatlar pasayadi — tadbirkor noaniqlikdan himoyalanish o‘rniga innovatsiyaga sarmoya kiritadi.\n\n## Asosiy omillar\n\n- **Mulk huquqi daxlsizligi** — kapital xavfsizligining birinchi sharti.\n- **Normativ barqarorlik** — qoidalar o‘yin o‘rtasida o‘zgarmasligi.\n- **Raqamli ochiqlik** — inson omili va byurokratik to‘siqlarni qisqartirish."
       },
       {
         id: "raqamli-huquq-va-avtomatlashtirish",
@@ -460,11 +570,10 @@
         date: "2026-11-20",
         readTime: "3 daqiqa",
         summary: "Murakkab dasturlar sotib olmasdan Google Workspace, Markdown va ochiq manbali vositalar orqali ish unumdorligini oshirish tajribasi.",
-        body: "Tashkilotlarda ma’lumotlar bilan ishlashning katta qismi takrorlanuvchi qo‘l mehnatidan iborat. Bir xil jadvalni qayta-qayta tekshirish nafaqat vaqtni oladi, balki inson omili tufayli xatolarni ko‘paytiradi.\n\nSamarali raqamlashtirish qimmat serverlardan emas, balki ma’lumotlar tuzilmasini to‘g‘ri loyihalashdan boshlanadi. Yagona manba (Single Source of Truth) tamoyili asosida tuzilgan elektron reyestr va avtomatik tekshiruv qoidalari ish hajmini bir necha barobar qisqartiradi.\n\nZamonaviy sun’iy intellekt vositalari va ochiq GitHub ekotizimi esa dasturlash tajribasi kam bo‘lgan mutaxassislarga ham o‘z sohasi uchun xavfsiz, tezkor vositalar yaratish imkonini bermoqda."
+        body: "Samarali raqamlashtirish qimmat serverlardan emas, balki ma’lumotlar tuzilmasini **Single Source of Truth** tamoyilida loyihalashdan boshlanadi.\n\n| Vosita | Vazifasi | Xarajat |\n|---|---|---|\n| Google Sheets | Reyestr va monitoring | 0$ |\n| GitHub Pages | Statik veb-xosting | 0$ |\n| Pages CMS | Vizual kontent boshqaruvi | 0$ |"
       }
     ];
 
-    // 2. Ikki tilli lug'at (UZ / EN)
     const TRANSLATIONS = {
       uz: {
         navFocus: "Yo‘nalishlar", navArticles: "Yozma ishlar", navProjects: "Loyihalar", navContact: "Aloqa",
@@ -529,7 +638,13 @@
     let activeCategory = 'ALL';
     let readerFontSize = 16;
 
-    // 3. Tungi rejim (OLED Dark Mode)
+    function isSafeImageUrl(url) {
+      if (typeof url !== 'string') return false;
+      const trimmed = url.trim();
+      return trimmed.startsWith('/') || trimmed.startsWith('./') || trimmed.startsWith('assets/') || trimmed.startsWith('https://') || trimmed.startsWith('http://');
+    }
+
+    // Tungi rejim
     const htmlEl = document.documentElement;
     const themeIcon = document.getElementById('themeIcon');
     function applyTheme(isDark) {
@@ -541,12 +656,12 @@
     applyTheme(savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!htmlEl.classList.contains('dark')));
 
-    // 4. Mobil menyu
+    // Mobil menyu
     const mobileMenu = document.getElementById('mobileMenu');
     document.getElementById('mobileMenuBtn').addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // 5. Tilni almashtirish
+    // Til
     function applyLanguage(lang) {
       currentLang = lang;
       localStorage.setItem('lang', lang);
@@ -561,7 +676,7 @@
     }
     document.getElementById('langToggle').addEventListener('click', () => applyLanguage(currentLang === 'uz' ? 'en' : 'uz'));
 
-    // 6. Bento Cursor Spotlight effekti
+    // Bento Spotlight
     document.querySelectorAll('.bento-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -570,7 +685,7 @@
       });
     });
 
-    // 7. Apple Scroll Reveal
+    // Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -581,7 +696,7 @@
     }, { threshold: 0.08 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 8. Maqolalarni data/articles.json dan yuklash (Pages CMS bilan 100% mos)
+    // Maqolalarni yuklash
     async function loadArticles() {
       try {
         const res = await fetch('./data/articles.json', { cache: 'no-store' });
@@ -611,7 +726,6 @@
       });
     }
 
-    // XSS-xavfsiz maqola kartochkalari
     function renderArticles() {
       const container = document.getElementById('articlesList');
       const query = document.getElementById('searchInput').value.trim().toLowerCase();
@@ -639,6 +753,16 @@
         card.addEventListener('click', () => openModal(item));
 
         const top = document.createElement('div');
+
+        if (isSafeImageUrl(item.cover)) {
+          const img = document.createElement('img');
+          img.src = item.cover.trim();
+          img.alt = item.title || '';
+          img.loading = 'lazy';
+          img.className = 'w-full h-44 object-cover rounded-2xl mb-5 border border-black/[0.05] dark:border-white/[0.08]';
+          top.appendChild(img);
+        }
+
         const meta = document.createElement('div');
         meta.className = 'text-xs font-semibold text-apple-blue dark:text-apple-darkBlue mb-3';
         meta.textContent = `${item.category || ''}  •  ${item.date || ''}`;
@@ -670,22 +794,72 @@
       });
     }
 
-    // 9. Apple Reader oynasi
+    // Apple Reader + Xavfsiz Markdown Renderer (Marked + DOMPurify)
     const modal = document.getElementById('readerModal');
     const scrollArea = document.getElementById('modalScrollArea');
     const progressBar = document.getElementById('readProgress');
     const modalBodyEl = document.getElementById('modalBody');
+    const modalCoverEl = document.getElementById('modalCover');
+
+    function renderMarkdownSafe(mdText) {
+      const raw = mdText || '';
+      if (typeof marked !== 'undefined' && typeof DOMPurify !== 'undefined') {
+        marked.setOptions({ gfm: true, breaks: true });
+        const rawHtml = marked.parse(raw);
+        const cleanHtml = DOMPurify.sanitize(rawHtml, {
+          USE_PROFILES: { html: true },
+          FORBID_TAGS: ['style', 'iframe', 'object', 'embed', 'form'],
+          FORBID_ATTR: ['style', 'onerror', 'onload']
+        });
+        modalBodyEl.innerHTML = cleanHtml;
+
+        // Jadvallarni mobilga mos konteynerga o'rash
+        modalBodyEl.querySelectorAll('table').forEach(tbl => {
+          const wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          tbl.parentNode.insertBefore(wrap, tbl);
+          wrap.appendChild(tbl);
+        });
+
+        // Tashqi havolalarni xavfsiz yangi oynada ochish
+        modalBodyEl.querySelectorAll('a').forEach(a => {
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('http://') || href.startsWith('https://')) {
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+          }
+        });
+
+        // Rasmlarni lazy-load qilish
+        modalBodyEl.querySelectorAll('img').forEach(img => {
+          img.setAttribute('loading', 'lazy');
+        });
+      } else {
+        modalBodyEl.innerHTML = '';
+        raw.split(/\n\s*\n/).forEach(para => {
+          if (!para.trim()) return;
+          const p = document.createElement('p');
+          p.textContent = para.trim();
+          modalBodyEl.appendChild(p);
+        });
+      }
+    }
 
     function openModal(item) {
-      document.getElementById('modalMeta').textContent = `${item.category} • ${item.date} • ${item.readTime}`;
-      document.getElementById('modalTitle').textContent = item.title;
-      modalBodyEl.innerHTML = '';
-      (item.body || '').split(/\n\s*\n/).forEach(para => {
-        if (!para.trim()) return;
-        const p = document.createElement('p');
-        p.textContent = para.trim();
-        modalBodyEl.appendChild(p);
-      });
+      document.getElementById('modalMeta').textContent = `${item.category || ''} • ${item.date || ''} • ${item.readTime || ''}`;
+      document.getElementById('modalTitle').textContent = item.title || '';
+
+      if (isSafeImageUrl(item.cover)) {
+        modalCoverEl.src = item.cover.trim();
+        modalCoverEl.alt = item.title || '';
+        modalCoverEl.classList.remove('hidden');
+      } else {
+        modalCoverEl.classList.add('hidden');
+        modalCoverEl.removeAttribute('src');
+      }
+
+      renderMarkdownSafe(item.body);
+
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       scrollArea.scrollTop = 0;
@@ -729,7 +903,7 @@
       }
     }
 
-    // 10. macOS Spotlight (Ctrl + K)
+    // Spotlight (Ctrl + K)
     const spotlightModal = document.getElementById('spotlightModal');
     const spotlightInput = document.getElementById('spotlightInput');
     const spotlightResults = document.getElementById('spotlightResults');
@@ -757,7 +931,7 @@
       const matches = actions.filter(x => !query || x.label.toLowerCase().includes(query) || x.sub.toLowerCase().includes(query));
       matches.forEach(item => {
         const btn = document.createElement('button');
-        btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-apple-blue hover:text-white transition flex items-center justify-between gap-3 group';
+        btn.className = 'w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-apple-blue hover:text-white transition flex items-center justify-between gap-3';
         const t = document.createElement('span');
         t.className = 'text-sm font-medium truncate';
         t.textContent = item.label;
@@ -783,7 +957,7 @@
       if (e.key === 'Escape') { closeModal(); closeSpotlight(); }
     });
 
-    // 11. AJAX Web3Forms (Sahifadan chiqmasdan xabar yuborish)
+    // AJAX Web3Forms
     const form = document.getElementById('contactForm');
     const submitBtn = document.getElementById('submitBtn');
     const formStatus = document.getElementById('formStatus');
